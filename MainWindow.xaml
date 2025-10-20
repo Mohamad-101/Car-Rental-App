@@ -1,0 +1,186 @@
+﻿<Window x:Class="CarRentalApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:CarRentalApp"
+        xmlns:av="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="av"
+        Title="Car Rental System" Height="717" Width="655" MinHeight="600" MinWidth="1000">
+
+    <!-- Define a SolidColorBrush for the background -->
+    <Window.Background>
+        <SolidColorBrush x:Name="WindowBackgroundBrush" Color="Navy"/>
+    </Window.Background>
+
+    <!-- Background Animation -->
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <ColorAnimation Storyboard.TargetName="WindowBackgroundBrush"
+                                    Storyboard.TargetProperty="Color"
+                                    From="Navy"
+                                    To="SeaGreen"
+                                    Duration="0:0:5"
+                                    AutoReverse="True"
+                                    RepeatBehavior="Forever"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+
+    <Window.Resources>
+        <local:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="212"/>
+            <Setter Property="Height" Value="33"/>
+            <Setter Property="Background" Value="RoyalBlue"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="RoyalBlue"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="Gray" Direction="315" ShadowDepth="5" Opacity="0.3" BlurRadius="10"/>
+                </Setter.Value>
+            </Setter>
+
+            <!-- Hover Effect -->
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="Button.MouseEnter">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <ColorAnimation Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)"
+                                     From="RoyalBlue" To="LightSkyBlue" Duration="0:0:0.3"/>
+                            <DoubleAnimation Storyboard.TargetProperty="(Button.RenderTransform).(ScaleTransform.ScaleX)"
+                                     From="1" To="1.1" Duration="0:0:0.3"/>
+                            <DoubleAnimation Storyboard.TargetProperty="(Button.RenderTransform).(ScaleTransform.ScaleY)"
+                                     From="1" To="1.1" Duration="0:0:0.3"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+                <EventTrigger RoutedEvent="Button.MouseLeave">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <ColorAnimation Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)"
+                                     From="LightSkyBlue" To="RoyalBlue" Duration="0:0:0.3"/>
+                            <DoubleAnimation Storyboard.TargetProperty="(Button.RenderTransform).(ScaleTransform.ScaleX)"
+                                     From="1.1" To="1" Duration="0:0:0.3"/>
+                            <DoubleAnimation Storyboard.TargetProperty="(Button.RenderTransform).(ScaleTransform.ScaleY)"
+                                     From="1.1" To="1" Duration="0:0:0.3"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Search Section -->
+        <GroupBox Header="Search Cars" Grid.Row="0" Margin="0,0,10,10" Foreground="White">
+            <StackPanel Orientation="Horizontal" Margin="10">
+                <Grid Width="200" Margin="0,0,10,0">
+                    <TextBox x:Name="txtSearchModel" ToolTip="Search by model" TextChanged="txtSearchModel_TextChanged"/>
+                    <TextBlock Text="Search by model" Foreground="Gray" Margin="5,0,0,0"
+                               IsHitTestVisible="False" 
+                               Visibility="{Binding Text, Converter={StaticResource StringToVisibilityConverter}, ElementName=txtSearchModel}"/>
+                </Grid>
+
+                <ComboBox x:Name="cmbCarType" ToolTip="Select car type" Width="150" Margin="0,0,10,0" SelectionChanged="cmbCarType_SelectionChanged" Text="Car Category">
+                    <ComboBoxItem Content="All"/>
+                    <ComboBoxItem Content="Sedan"/>
+                    <ComboBoxItem Content="Sports"/>
+                    <ComboBoxItem Content="SUV"/>
+                    <ComboBoxItem Content="Electric"/>
+                    <ComboBoxItem Content="Hatchback"/>
+                </ComboBox>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Available Cars Section -->
+        <GroupBox Header="Available Cars" Grid.Row="1" Grid.Column="0" Margin="0,0,10,10" Foreground="White" BorderBrush="{x:Null}">
+            <DataGrid x:Name="dgCars" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionChanged="dgCars_SelectionChanged" Background="#00F0F0F0" Height="286" RenderTransformOrigin="0.504,0.477">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Car ID" Binding="{Binding carid}" Width="Auto"/>
+                    <DataGridTextColumn Header="name" Binding="{Binding name}" Width="*"/>
+                    <DataGridTextColumn Header="Type" Binding="{Binding type}" Width="Auto"/>
+                    <DataGridTextColumn Header="Price/Day" Binding="{Binding price}" Width="Auto"/>
+                    <DataGridCheckBoxColumn Header="Available" Binding="{Binding avlbl}" Width="Auto" IsReadOnly="True"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <!-- Car Details Section -->
+
+        <!-- Booking Section -->
+        <GroupBox Header="Book Car" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,10,0,10" Foreground="White">
+            <StackPanel HorizontalAlignment="Center" Width="948" Height="234">
+                <Grid Margin="0,0,0,10">
+                    <TextBox x:Name="txtCustomerName" ToolTip="Customer Name"/>
+                    <TextBlock Text="Enter your name" Foreground="Gray" Margin="5,0,0,0"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding Text, Converter={StaticResource StringToVisibilityConverter}, ElementName=txtCustomerName}"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <TextBox x:Name="txtCustomerAge" ToolTip="Customer Age"/>
+                    <TextBlock Text="Enter your age" Foreground="Gray" Margin="5,0,0,0"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding Text, Converter={StaticResource StringToVisibilityConverter}, ElementName=txtCustomerAge}"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <TextBox x:Name="txtCustomerLicense" ToolTip="Customer License ID"/>
+                    <TextBlock Text="Enter license ID" Foreground="Gray" Margin="5,0,0,0"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding Text, Converter={StaticResource StringToVisibilityConverter}, ElementName=txtCustomerLicense}"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <TextBox x:Name="txtCustomerPhone" ToolTip="Customer Phone Number"/>
+                    <TextBlock Text="Enter phone number" Foreground="Gray" Margin="5,0,0,0"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding Text, Converter={StaticResource StringToVisibilityConverter}, ElementName=txtCustomerPhone}"/>
+                </Grid>
+
+                <TextBlock Text="Rental Date" Foreground="White"
+                           IsHitTestVisible="False"
+                           Visibility="{Binding SelectedDate, Converter={StaticResource StringToVisibilityConverter}, ElementName=dpRentalDate}"/>
+                <DatePicker x:Name="dpRentalDate" SelectedDate="{Binding RentalDate}" Margin="0,0,0,10" ToolTip="Rental Date"/>
+
+                <TextBlock Text="Return Date" Foreground="White"
+                           IsHitTestVisible="False"
+                           Visibility="{Binding SelectedDate, Converter={StaticResource StringToVisibilityConverter}, ElementName=dpReturnDate}"/>
+                <DatePicker x:Name="dpReturnDate" SelectedDate="{Binding ReturnDate}" Margin="0,0,0,10" ToolTip="Return Date"/>
+                <Canvas>
+                    <Button x:Name="btnBookCar" Content="Book Selected Car" Click="BtnBookCar_Click" Width="330" Canvas.Left="293" Height="24" Style="{StaticResource ModernButtonStyle}" Canvas.Top="-12" HorizontalAlignment="Left"/>
+                </Canvas>
+
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Image inside Border -->
+        <Border BorderBrush="White" BorderThickness="2" Grid.Column="1" Margin="0,10,0,10" Grid.Row="1">
+            <Border.Background>
+                <ImageBrush Stretch="UniformToFill"/>
+            </Border.Background>
+            <Image x:Name="imgCar" Height="309" Width="490" Margin="0,0,0,1"/>
+        </Border>
+        <Button Grid.Column="1" Content="Back to Login" HorizontalAlignment="Left" Margin="168,0,0,0" VerticalAlignment="Center" Width="112" Height="55" Style="{StaticResource ModernButtonStyle}"  Click="BackToLogin_Click"/>
+
+    </Grid>
+</Window>

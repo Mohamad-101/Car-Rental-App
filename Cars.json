@@ -1,0 +1,130 @@
+[
+  {
+    "carid": "C001",
+    "name": "Toyota Camry",
+    "type": "Sedan",
+    "price": 50.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Toyota Camry.jpg.avif"
+  },
+  {
+    "carid": "C002",
+    "name": "Ford Mustang",
+    "type": "Sports",
+    "price": 100.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Ford Mustang.jpg.jpg"
+  },
+  {
+    "carid": "C003",
+    "name": "Honda CR-V",
+    "type": "SUV",
+    "price": 70.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Honda CRV.jpg.webp"
+  },
+  {
+    "carid": "C004",
+    "name": "Tesla Model S",
+    "type": "Electric",
+    "price": 120.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Tesla model S.jpg.avif"
+  },
+  {
+    "carid": "C005",
+    "name": "Audi A4",
+    "type": "Sedan",
+    "price": 60.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Audi A4.jpg.webp"
+  },
+  {
+    "carid": "C006",
+    "name": "Chevrolet Corvette",
+    "type": "Sports",
+    "price": 150.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\CHevrolet Corvette.jpg.jpg"
+  },
+  {
+    "carid": "C007",
+    "name": "Jeep Wrangler",
+    "type": "SUV",
+    "price": 80.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Jeep Wrangler.jpg.webp"
+  },
+  {
+    "carid": "C008",
+    "name": "Hyundai Sonata",
+    "type": "Sedan",
+    "price": 55.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\hyundai-sonata.jpg.jpg"
+  },
+  {
+    "carid": "C009",
+    "name": "Porsche 911",
+    "type": "Sports",
+    "price": 200.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Porche 911.jpg.webp"
+  },
+  {
+    "carid": "C010",
+    "name": "BMW i4",
+    "type": "Electric",
+    "price": 120.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\BMW i4.jpg.webp"
+  },
+  {
+    "carid": "C011",
+    "name": "BMW X5",
+    "type": "SUV",
+    "price": 110.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\BMW X5.jpg.avif"
+  },
+  {
+    "carid": "C012",
+    "name": "Nissan Altima",
+    "type": "Sedan",
+    "price": 65.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Nissan Altima.jpg.jpg"
+  },
+  {
+    "carid": "C013",
+    "name": "Lamborghini Huracan",
+    "type": "Sports",
+    "price": 500.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Lambo Huracan.jpg.jpg"
+  },
+  {
+    "carid": "C014",
+    "name": "Honda Civic",
+    "type": "Sedan",
+    "price": 90.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Honda civic.jpg.avif"
+  },
+  {
+    "carid": "C015",
+    "name": "Chevrolet Tahoe",
+    "type": "SUV",
+    "price": 95.0,
+    "avlbl": true,
+    "ImagePath": "C:\\Users\\acer\\Desktop\\Car Images\\Chevrolet Tahoe.jpg.webp"
+  },
+  {
+    "carid": "122121",
+    "name": "Chevrolet",
+    "type": "sedan",
+    "price": 70.0,
+    "avlbl": true,
+    "ImagePath": null
+  }
+]
